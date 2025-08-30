@@ -1,0 +1,36 @@
+<div style="margin-top: 30px; margin-left: 30px;">
+  <h1>Editing Book</h1>
+
+  <% if @book.errors.any? %>
+    <span style="color: red;">
+      <%= @book.errors.count %> errors prohibited this form from being submitted:
+        <ul>
+          <% @book.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+    </span>
+  <% end %>
+
+</div>
+
+<%= form_with model: @book, url: book_path(@book.id), method: :patch do |f| %>
+
+  <div style="margin-top: 20px; margin-left: 30px;">
+    <h4>Title</h4>
+    <%= f.text_field :title %>
+
+    <h4>Body</h4>
+    <%= f.text_area :body %>
+
+    <div style="margin-top: 10px;">
+      <%= f.submit 'Update Book' %>
+    </div>
+  </div>
+<% end %>
+
+<div style="margin-top: 50px; margin-left: 30px;">
+  <%= link_to 'Show', book_path(@book), class: 'btn' %>
+  <span style="margin: 0 10px;">|</span>
+  <%= link_to 'Back', books_path, class: 'btn' %>
+</div>
